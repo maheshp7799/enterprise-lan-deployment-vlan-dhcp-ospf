@@ -127,7 +127,7 @@ images/                                Topology and test screenshots
 
 1. Install Cisco Packet Tracer 8.x from [Cisco Networking Academy](https://www.netacad.com/).
 2. Open `packet-tracer/Enterprise_Network.pkt`.
-3. The `.pkt` file and the PDF report show the first version of the network. The files in `configs/` are the updated versions. To bring the `.pkt` up to date, paste the commands from [docs/FIXES.md](docs/FIXES.md) into each device.
+3. The `.pkt` file includes all the changes listed below. The PDF report describes the first version of the network, so the files in `configs/` and [docs/FIXES.md](docs/FIXES.md) are the reference for the current setup.
 
 The passwords in this lab (`cisco`) are for practice only.
 
