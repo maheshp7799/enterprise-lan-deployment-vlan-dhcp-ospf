@@ -1,0 +1,60 @@
+! ================================================================
+! DMZ-SW - DMZ server access switch
+! Enterprise LAN Deployment with VLANs, DHCP, and OSPF (Cisco Packet Tracer)
+! Corrected final configuration. Lines starting with '!' are comments.
+! ================================================================
+enable
+configure terminal
+hostname DMZ-SW
+no ip domain-lookup
+ip domain-name cisco.com
+service password-encryption
+enable secret cisco
+username cisco secret cisco
+banner motd #NO UNAUTHORIZED ACCESS!!!#
+!
+line console 0
+ password cisco
+ login
+ exec-timeout 3 0
+ logging synchronous
+ exit
+!
+! --- SSH v2 only; VTY access limited to the ICT VLAN (192.168.90.0/24) ---
+crypto key generate rsa general-keys modulus 2048
+ip ssh version 2
+ip ssh time-out 60
+ip ssh authentication-retries 3
+access-list 1 permit 192.168.90.0 0.0.0.255
+access-list 1 deny any
+line vty 0 15
+ login local
+ transport input ssh
+ exec-timeout 5 0
+ access-class 1 in
+ exit
+!
+! FIX: the old ACL used a subnet mask (255.255.255.0) instead of a wildcard (0.0.0.255),
+! and the switch had no hostname or management IP.
+!
+! --- Server ports: PortFast + BPDU Guard (Fa0/1 = uplink to MLSW1) ---
+interface range FastEthernet0/2 - 24
+ switchport mode access
+ spanning-tree portfast
+ spanning-tree bpduguard enable
+ exit
+!
+! --- Management IP ---
+interface Vlan1
+ ip address 10.11.11.2 255.255.255.224
+ no shutdown
+ exit
+ip default-gateway 10.11.11.1
+!
+! --- Syslog to the DMZ server ---
+logging 10.11.11.14
+service timestamps log datetime msec
+end
+! clock set is an EXEC (privileged) command, so it runs after 'end'
+clock set 09:30:00 December 16 2025
+write memory

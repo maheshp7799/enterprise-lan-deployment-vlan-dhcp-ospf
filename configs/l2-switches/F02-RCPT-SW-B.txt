@@ -1,0 +1,98 @@
+! ================================================================
+! RCPT-SW-B - Floor 2 access switch, Wing B (VLAN 20 RCPT)
+! Enterprise LAN Deployment with VLANs, DHCP, and OSPF (Cisco Packet Tracer)
+! Corrected final configuration. Lines starting with '!' are comments.
+! ================================================================
+enable
+configure terminal
+hostname RCPT-SW-B
+no ip domain-lookup
+ip domain-name cisco.com
+service password-encryption
+enable secret cisco
+username cisco secret cisco
+banner motd #NO UNAUTHORIZED ACCESS!!!#
+!
+line console 0
+ password cisco
+ login
+ exec-timeout 3 0
+ logging synchronous
+ exit
+!
+! --- SSH v2 only; VTY access limited to the ICT VLAN (192.168.90.0/24) ---
+crypto key generate rsa general-keys modulus 2048
+ip ssh version 2
+ip ssh time-out 60
+ip ssh authentication-retries 3
+access-list 1 permit 192.168.90.0 0.0.0.255
+access-list 1 deny any
+line vty 0 15
+ login local
+ transport input ssh
+ exec-timeout 5 0
+ access-class 1 in
+ exit
+!
+! --- VLANs ---
+vlan 20
+ name RCPT
+ exit
+vlan 199
+ name BLACKHOLE
+ exit
+vlan 999
+ name NATIVE
+ exit
+!
+! --- 802.1Q trunk: Fa0/3 -> Wing A switch ---
+interface FastEthernet0/3
+ switchport mode trunk
+ switchport trunk native vlan 999
+ switchport nonegotiate
+ exit
+!
+! --- Access points (VLAN 20) ---
+interface range FastEthernet0/1 - 2
+ switchport mode access
+ switchport access vlan 20
+ exit
+!
+! --- Port security (sticky MAC, shutdown on violation) ---
+interface FastEthernet0/1
+ switchport mode access
+ switchport port-security
+ switchport port-security maximum 3
+ switchport port-security mac-address sticky
+ switchport port-security violation shutdown
+ exit
+interface FastEthernet0/2
+ switchport mode access
+ switchport port-security
+ switchport port-security maximum 3
+ switchport port-security mac-address sticky
+ switchport port-security violation shutdown
+ exit
+!
+! --- Unused ports -> BLACKHOLE VLAN 199, shut down ---
+! FIX: Gi0/1-2 were left active in VLAN 1 on Wing B.
+interface range FastEthernet0/4 - 24, GigabitEthernet0/1 - 2
+ switchport mode access
+ switchport access vlan 199
+ shutdown
+ exit
+!
+! --- Management IP (FIX: needed for SSH/syslog to work on this switch) ---
+interface Vlan20
+ ip address 192.168.20.251 255.255.255.0
+ no shutdown
+ exit
+ip default-gateway 192.168.20.1
+!
+! --- Syslog to the DMZ server ---
+logging 10.11.11.14
+service timestamps log datetime msec
+end
+! clock set is an EXEC (privileged) command, so it runs after 'end'
+clock set 09:30:00 December 16 2025
+write memory

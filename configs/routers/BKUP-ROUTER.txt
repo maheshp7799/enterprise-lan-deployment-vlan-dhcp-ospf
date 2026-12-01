@@ -1,0 +1,93 @@
+! ================================================================
+! BKUP-ROUTER - edge router (NAT, OSPF, failover)
+! Enterprise LAN Deployment with VLANs, DHCP, and OSPF (Cisco Packet Tracer)
+! Corrected final configuration. Lines starting with '!' are comments.
+! ================================================================
+enable
+configure terminal
+hostname BKUP-ROUTER
+no ip domain-lookup
+ip domain-name cisco.com
+service password-encryption
+enable secret cisco
+username cisco secret cisco
+banner motd #NO UNAUTHORIZED ACCESS!!!#
+!
+line console 0
+ password cisco
+ login
+ exec-timeout 3 0
+ logging synchronous
+ exit
+!
+! --- SSH v2 only; VTY access limited to the ICT VLAN (192.168.90.0/24) ---
+crypto key generate rsa general-keys modulus 2048
+ip ssh version 2
+ip ssh time-out 60
+ip ssh authentication-retries 3
+access-list 10 permit 192.168.90.0 0.0.0.255
+access-list 10 deny any
+line vty 0 15
+ login local
+ transport input ssh
+ exec-timeout 5 0
+ access-class 10 in
+ exit
+!
+! --- Interfaces ---
+interface Serial0/3/0
+ description Uplink to INTERNET
+ ip address 197.200.100.1 255.255.255.252
+ clock rate 64000
+ ip nat outside
+ no shutdown
+ exit
+interface GigabitEthernet0/0
+ description Link to MLSW1
+ ip address 10.2.2.6 255.255.255.252
+ ip nat inside
+ no shutdown
+ exit
+interface GigabitEthernet0/1
+ description Link to MLSW2
+ ip address 10.2.2.14 255.255.255.252
+ ip nat inside
+ no shutdown
+ exit
+!
+! --- OSPF ---
+router ospf 15
+ router-id 4.4.4.4
+ network 10.2.2.4 0.0.0.3 area 0
+ network 10.2.2.12 0.0.0.3 area 0
+ network 197.200.100.0 0.0.0.3 area 0
+ exit
+!
+! --- NAT overload (PAT) for all internal VLANs ---
+! FIX: Guest VLAN 172.16.1.0/24 added so guest Wi-Fi gets internet access.
+! (VTY uses ACL 10 because ACL 1 is the NAT ACL on this router.)
+access-list 1 permit 172.16.1.0 0.0.0.255
+access-list 1 permit 192.168.20.0 0.0.0.255
+access-list 1 permit 192.168.30.0 0.0.0.255
+access-list 1 permit 192.168.40.0 0.0.0.255
+access-list 1 permit 192.168.50.0 0.0.0.255
+access-list 1 permit 192.168.60.0 0.0.0.255
+access-list 1 permit 192.168.70.0 0.0.0.255
+access-list 1 permit 192.168.80.0 0.0.0.255
+access-list 1 permit 192.168.90.0 0.0.0.255
+access-list 1 permit 192.168.100.0 0.0.0.255
+ip nat inside source list 1 interface Serial0/3/0 overload
+!
+! --- Static routes ---
+! FIX: default route towards the ISP added.
+ip route 0.0.0.0 0.0.0.0 197.200.100.2
+! Floating static (backup) route
+ip route 10.2.2.0 255.255.255.252 197.200.100.2 130
+!
+! --- Syslog to the DMZ server ---
+logging 10.11.11.14
+service timestamps log datetime msec
+end
+! clock set is an EXEC (privileged) command, so it runs after 'end'
+clock set 09:30:00 December 16 2025
+write memory
