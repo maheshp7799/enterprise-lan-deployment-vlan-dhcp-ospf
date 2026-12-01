@@ -1,7 +1,7 @@
 ! ================================================================
 ! GUEST-SW-B - Floor 1 access switch, Wing B (VLAN 10 GUEST)
 ! Enterprise LAN Deployment with VLANs, DHCP, and OSPF (Cisco Packet Tracer)
-! Corrected final configuration. Lines starting with '!' are comments.
+! Lines starting with '!' are comments.
 ! ================================================================
 enable
 configure terminal
@@ -59,7 +59,6 @@ interface range FastEthernet0/1 - 2
  exit
 !
 ! --- Unused ports -> BLACKHOLE VLAN 199, shut down ---
-! FIX: Gi0/1-2 were left active in VLAN 1 on Wing B.
 interface range FastEthernet0/4 - 24, GigabitEthernet0/1 - 2
  switchport mode access
  switchport access vlan 199

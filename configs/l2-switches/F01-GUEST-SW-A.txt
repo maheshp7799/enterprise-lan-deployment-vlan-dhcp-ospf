@@ -1,7 +1,7 @@
 ! ================================================================
 ! GUEST-SW-A - Floor 1 access switch, Wing A (VLAN 10 GUEST)
 ! Enterprise LAN Deployment with VLANs, DHCP, and OSPF (Cisco Packet Tracer)
-! Corrected final configuration. Lines starting with '!' are comments.
+! Lines starting with '!' are comments.
 ! ================================================================
 enable
 configure terminal

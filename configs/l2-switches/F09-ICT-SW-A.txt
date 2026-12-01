@@ -1,7 +1,7 @@
 ! ================================================================
 ! ICT-SW-A - Floor 9 access switch, Wing A (VLAN 90 ICT)
 ! Enterprise LAN Deployment with VLANs, DHCP, and OSPF (Cisco Packet Tracer)
-! Corrected final configuration. Lines starting with '!' are comments.
+! Lines starting with '!' are comments.
 ! ================================================================
 enable
 configure terminal
@@ -81,7 +81,7 @@ interface range FastEthernet0/6 - 24, GigabitEthernet0/1 - 2
  shutdown
  exit
 !
-! --- Management IP (FIX: needed for SSH/syslog to work on this switch) ---
+! --- Management IP (for SSH and syslog) ---
 interface Vlan90
  ip address 192.168.90.250 255.255.255.0
  no shutdown

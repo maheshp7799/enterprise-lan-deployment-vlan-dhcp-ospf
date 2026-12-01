@@ -1,7 +1,7 @@
 ! ================================================================
 ! SLS-SW-B - Floor 5 access switch, Wing B (VLAN 50 SLS)
 ! Enterprise LAN Deployment with VLANs, DHCP, and OSPF (Cisco Packet Tracer)
-! Corrected final configuration. Lines starting with '!' are comments.
+! Lines starting with '!' are comments.
 ! ================================================================
 enable
 configure terminal
@@ -75,14 +75,13 @@ interface FastEthernet0/2
  exit
 !
 ! --- Unused ports -> BLACKHOLE VLAN 199, shut down ---
-! FIX: Gi0/1-2 were left active in VLAN 1 on Wing B.
 interface range FastEthernet0/4 - 24, GigabitEthernet0/1 - 2
  switchport mode access
  switchport access vlan 199
  shutdown
  exit
 !
-! --- Management IP (FIX: needed for SSH/syslog to work on this switch) ---
+! --- Management IP (for SSH and syslog) ---
 interface Vlan50
  ip address 192.168.50.251 255.255.255.0
  no shutdown

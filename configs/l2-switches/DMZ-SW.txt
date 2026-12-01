@@ -1,7 +1,7 @@
 ! ================================================================
 ! DMZ-SW - DMZ server access switch
 ! Enterprise LAN Deployment with VLANs, DHCP, and OSPF (Cisco Packet Tracer)
-! Corrected final configuration. Lines starting with '!' are comments.
+! Lines starting with '!' are comments.
 ! ================================================================
 enable
 configure terminal
@@ -33,9 +33,6 @@ line vty 0 15
  exec-timeout 5 0
  access-class 1 in
  exit
-!
-! FIX: the old ACL used a subnet mask (255.255.255.0) instead of a wildcard (0.0.0.255),
-! and the switch had no hostname or management IP.
 !
 ! --- Server ports: PortFast + BPDU Guard (Fa0/1 = uplink to MLSW1) ---
 interface range FastEthernet0/2 - 24

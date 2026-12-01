@@ -28,7 +28,7 @@
 
 X = department VLAN (20, 30 … 100). Keep the DHCP pools below `.250` (for example `.10`–`.209`) so these addresses never conflict.
 
-## DMZ — 10.11.11.0/27
+## DMZ: 10.11.11.0/27
 
 | Device | IP address |
 |--------|-----------|

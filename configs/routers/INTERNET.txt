@@ -1,7 +1,7 @@
 ! ================================================================
 ! INTERNET - simulated ISP router
 ! Enterprise LAN Deployment with VLANs, DHCP, and OSPF (Cisco Packet Tracer)
-! Corrected final configuration. Lines starting with '!' are comments.
+! Lines starting with '!' are comments.
 ! ================================================================
 enable
 configure terminal
@@ -29,7 +29,6 @@ router ospf 15
  exit
 !
 ! --- Floating static routes (AD 130, used only if OSPF loses the route) ---
-! FIX: next hop was 197.200.100.2 (this router's own IP) with AD 1.
 ip route 10.2.2.0 255.255.255.252 105.100.50.1 130
 ip route 10.2.2.12 255.255.255.252 197.200.100.1 130
 !

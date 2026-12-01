@@ -156,15 +156,15 @@ All tests passed. Full details and screenshots are in **[docs/testing.md](docs/t
 
 | Test | Result |
 |------|:------:|
-| Intra-VLAN ping (same floor) | ✅ |
-| Inter-VLAN ping (different floors) | ✅ |
-| Default gateway (HSRP VIP) reachability | ✅ |
-| DMZ server reachability | ✅ |
-| Guest ↔ Employee isolation (should fail) | ✅ blocked |
-| Department-to-department communication | ✅ |
-| VLAN & trunk verification (`show vlan brief`, `show interfaces trunk`) | ✅ |
-| Failover: main router shut down | ✅ traffic moves to backup |
-| SSH from ICT (allowed) / Finance (refused) | ✅ |
+| Intra-VLAN ping (same floor) | Pass |
+| Inter-VLAN ping (different floors) | Pass |
+| Default gateway (HSRP VIP) reachability | Pass |
+| DMZ server reachability | Pass |
+| Guest ↔ Employee isolation (should fail) | Blocked |
+| Department-to-department communication | Pass |
+| VLAN & trunk verification (`show vlan brief`, `show interfaces trunk`) | Pass |
+| Failover: main router shut down | Traffic moves to backup |
+| SSH from ICT (allowed) / Finance (refused) | Pass |
 
 <p align="center">
   <img src="images/testing/13-communication-test.png" width="750"><br>

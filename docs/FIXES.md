@@ -1,6 +1,6 @@
-# Fixes Applied: Apply Them to the Packet Tracer File
+# Configuration Changes and How to Apply Them in Packet Tracer
 
-The files in [`configs/`](../configs) are the **corrected, final** configurations.
+The files in [`configs/`](../configs) are the final configurations.
 A `.pkt` file can only be changed inside Cisco Packet Tracer, so open
 `packet-tracer/Enterprise_Network.pkt` and paste the commands below into the CLI of each device.
 Then save the file (**File → Save**) and replace the old `.pkt` in this repository.

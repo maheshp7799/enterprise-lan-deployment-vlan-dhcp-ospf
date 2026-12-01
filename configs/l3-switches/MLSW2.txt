@@ -1,7 +1,7 @@
 ! ================================================================
 ! MLSW2 - Layer-3 core switch (inter-VLAN routing, HSRP, OSPF)
 ! Enterprise LAN Deployment with VLANs, DHCP, and OSPF (Cisco Packet Tracer)
-! Corrected final configuration. Lines starting with '!' are comments.
+! Lines starting with '!' are comments.
 ! ================================================================
 enable
 configure terminal
@@ -110,7 +110,6 @@ spanning-tree vlan 10,20,30,40,50,60,70,80,90,100 root secondary
 ip routing
 !
 ! --- Inter-VLAN routing + HSRP gateways (VIP = .1) ---
-! FIX: ip helper-address added on Vlan10 so guests get DHCP.
 ! MLSW2 is HSRP standby (default priority 100) with preempt.
 interface Vlan10
  ip address 172.16.1.2 255.255.255.0
@@ -201,12 +200,12 @@ router ospf 15
  exit
 !
 ! --- Default routes: primary via MAIN-ROUTER, floating backup via BKUP-ROUTER ---
-! FIX: next hop was 10.2.2.8 (the subnet's network address); MAIN-ROUTER is 10.2.2.10.
+! Primary via MAIN-ROUTER Gi0/1 (10.2.2.10), backup via BKUP-ROUTER (AD 130)
 ip route 0.0.0.0 0.0.0.0 10.2.2.10
 ip route 0.0.0.0 0.0.0.0 10.2.2.14 130
 !
 ! --- Guest isolation ---
-! FIX: guests may still use DHCP and DNS, but are blocked from every
+! Guests may use DHCP and DNS, but are blocked from every
 ! internal network (192.168.0.0/16) and from the DMZ / infrastructure (10.0.0.0/8).
 ip access-list extended GUEST-ISOLATION
  permit udp any any eq bootps

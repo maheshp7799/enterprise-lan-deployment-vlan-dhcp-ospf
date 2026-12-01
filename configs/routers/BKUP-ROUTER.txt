@@ -1,7 +1,7 @@
 ! ================================================================
 ! BKUP-ROUTER - edge router (NAT, OSPF, failover)
 ! Enterprise LAN Deployment with VLANs, DHCP, and OSPF (Cisco Packet Tracer)
-! Corrected final configuration. Lines starting with '!' are comments.
+! Lines starting with '!' are comments.
 ! ================================================================
 enable
 configure terminal
@@ -64,7 +64,7 @@ router ospf 15
  exit
 !
 ! --- NAT overload (PAT) for all internal VLANs ---
-! FIX: Guest VLAN 172.16.1.0/24 added so guest Wi-Fi gets internet access.
+! Guest VLAN 172.16.1.0/24 is included so guest Wi-Fi gets internet access.
 ! (VTY uses ACL 10 because ACL 1 is the NAT ACL on this router.)
 access-list 1 permit 172.16.1.0 0.0.0.255
 access-list 1 permit 192.168.20.0 0.0.0.255
@@ -79,7 +79,7 @@ access-list 1 permit 192.168.100.0 0.0.0.255
 ip nat inside source list 1 interface Serial0/3/0 overload
 !
 ! --- Static routes ---
-! FIX: default route towards the ISP added.
+! Default route to the ISP
 ip route 0.0.0.0 0.0.0.0 197.200.100.2
 ! Floating static (backup) route
 ip route 10.2.2.0 255.255.255.252 197.200.100.2 130
